@@ -35,7 +35,13 @@ jobs:
           echo "05e6f58f082ee9f866a60763debe9b016e003005d424ac227b8d459686a2b575  Vendor/idevice/libidevice_ffi.a" | shasum -a 256 -c -
           ls -lh Vendor/idevice/
       - name: Install XcodeGen and generate project
-        run: brew install xcodegen && xcodegen generate
+        run: |
+          # Use prebuilt XcodeGen release binary instead of brew install from source.
+          curl -fsSL -o "$RUNNER_TEMP/xcodegen.zip" https://github.com/yonaskolb/XcodeGen/releases/download/2.49.1/xcodegen.zip
+          echo "85a9fc411a8d0c1679093b9cd56f6cc4d6b360758eb8a0819cc730e10730f63b  $RUNNER_TEMP/xcodegen.zip" | shasum -a 256 -c -
+          unzip -q "$RUNNER_TEMP/xcodegen.zip" -d "$RUNNER_TEMP"
+          "$RUNNER_TEMP/xcodegen/bin/xcodegen" --version
+          "$RUNNER_TEMP/xcodegen/bin/xcodegen" generate
       - name: Build and package unsigned IPA
         run: |
           xcodebuild -project Vitrea.xcodeproj -scheme Vitrea -configuration Release -sdk iphoneos ARCHS=arm64 CODE_SIGNING_ALLOWED=NO CONFIGURATION_BUILD_DIR="$PWD/build" build
