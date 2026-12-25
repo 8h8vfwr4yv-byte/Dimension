@@ -32,6 +32,7 @@ targets:
           - DimensionTunnel/**
           - VirtualLocation/Features/Map/RootView.swift
           - Resources/Manifests/**
+          - Gestalt/**
       # Sticker manifest JSON embedded as a folder (images load online)
       - path: Sources/Resources/Manifests
         type: folder
