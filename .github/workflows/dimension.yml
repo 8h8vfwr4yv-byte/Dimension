@@ -31,7 +31,7 @@ jobs:
       - name: Fetch idevice FFI static library (not in repo, hash-pinned)
         run: |
           mkdir -p Vendor/idevice
-          curl -fsSL -o Vendor/idevice/libidevice_ffi.a https://github.com/Andy-transport/idevice/releases/download/v0.1.62-ios/libidevice_ffi.a
+          curl -fsSL -o Vendor/idevice/libidevice_ffi.a https://raw.githubusercontent.com/ChrisMack32/Locus/v1.0.3/Vendor/idevice/libidevice_ffi.a
           echo "05e6f58f082ee9f866a60763debe9b016e003005d424ac227b8d459686a2b575  Vendor/idevice/libidevice_ffi.a" | shasum -a 256 -c -
           ls -lh Vendor/idevice/
       - name: Install XcodeGen and generate project
