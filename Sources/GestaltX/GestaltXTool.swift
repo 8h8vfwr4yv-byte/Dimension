@@ -66,7 +66,7 @@ struct GestaltXTool: View {
                                : (model.isBusy ? "读取中…" : "未加载"))
                     .eyeCareRow()
                 if let document = model.working {
-                    LabeledContent("CacheExtra", value: String(document.extra.count))
+                    LabeledContent("CacheExtra", value: "\(document.extra.count)")
                         .eyeCareRow()
                 }
                 if model.hasDocument {
