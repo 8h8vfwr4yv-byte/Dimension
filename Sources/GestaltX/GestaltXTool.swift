@@ -389,8 +389,10 @@ private struct GXDeviceSection: View {
     @Binding var importingFile: Bool
 
     var body: some View {
-        Section("设备") {
+        Section {
             deviceRows
+        } header: {
+            Text("设备")
         } footer: {
             Text("导入的 plist 会先校验设备归属（设备绑定证明或设备标识匹配），确认后才打开。有未应用的暂存变更时不能重新读取或导入。销售地区按定案只读，不写不联动。")
         }
